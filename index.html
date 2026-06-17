@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー — TRZR</title>
+<meta name="description" content="TRZR のプライバシーポリシー。投稿の中身はあなた自身の iCloud にのみ保存され、第三者に渡りません。">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="https://trzr-app.github.io/icon_trzr_black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0C;--snow:#F7F6F2;--white:#FFFFFF;--g1:#9C9C9C;--g2:#5E5E60;
+    --hair:rgba(247,246,242,.14);
+    --font:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    --maxw:1180px;--docw:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--ink);color:var(--snow);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;width:100%}
+  .eyebrow{font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--g1)}
+  ::selection{background:var(--snow);color:var(--ink)}
+  a{color:inherit}
+
+  .defs{position:absolute;width:0;height:0;overflow:hidden}
+  .mark{display:block}
+  .mark use{fill:currentColor}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;transition:padding .35s ease,background .35s ease,backdrop-filter .35s ease}
+  nav.scrolled{padding:12px 28px;background:rgba(11,11,12,.72);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 var(--hair)}
+  .navbrand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--snow)}
+  .navbrand .mark{width:26px;height:26px;color:var(--snow)}
+  .navbrand .wordmark{font-weight:700;letter-spacing:.24em;font-size:17px}
+  nav .right{display:flex;align-items:center;gap:14px}
+  .backlink{color:var(--g1);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.04em;transition:color .2s}
+  .backlink:hover{color:var(--snow)}
+  @media(max-width:560px){.backlink{display:none}}
+  .langtoggle{display:inline-flex;border:1px solid var(--hair);overflow:hidden}
+  .langtoggle button{border:0;background:transparent;cursor:pointer;padding:7px 13px;color:var(--g1);font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
+  .langtoggle button.active{background:var(--snow);color:var(--ink)}
+
+  /* doc header */
+  .dochead{padding:150px 0 50px;border-bottom:1px solid var(--hair)}
+  .dochead .eyebrow{margin-bottom:20px}
+  .dochead h1{font-weight:900;font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:-.03em}
+  .docmeta{margin-top:30px;display:flex;flex-wrap:wrap;gap:6px 30px;color:var(--g1);font-size:13.5px;line-height:1.7}
+  .docmeta b{color:var(--snow);font-weight:500}
+
+  /* doc body */
+  .doc{padding:64px 0 96px}
+  .doc .col{max-width:var(--docw)}
+  .lang[hidden]{display:none}
+  .doc h2{font-weight:700;font-size:clamp(21px,3vw,28px);line-height:1.3;letter-spacing:-.02em;margin:64px 0 18px;padding-top:38px;border-top:1px solid var(--hair)}
+  .doc h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .doc p{color:var(--g1);font-size:16px;line-height:1.95;margin:14px 0}
+  .doc p b,.doc li b{color:var(--snow);font-weight:700}
+  .doc ul{list-style:none;margin:18px 0;padding:0}
+  .doc li{color:var(--g1);font-size:16px;line-height:1.9;padding-left:22px;position:relative;margin:12px 0}
+  .doc li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;background:var(--g2)}
+  .doc a.inline{color:var(--snow);text-decoration:none;border-bottom:1px solid var(--g2);transition:border-color .2s}
+  .doc a.inline:hover{border-color:var(--snow)}
+  .doc .pagexref{margin-top:60px;padding-top:34px;border-top:1px solid var(--hair);font-size:15px}
+  .doc .pagexref a{color:var(--snow);text-decoration:none;border-bottom:1px solid var(--g2)}
+
+  /* footer */
+  footer{padding:56px 0;background:var(--ink);border-top:1px solid var(--hair)}
+  .footwrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+  .footbrand{display:flex;align-items:center;gap:12px}
+  .footbrand .mark{width:24px;height:24px;color:var(--snow)}
+  .footbrand .wordmark{font-weight:700;letter-spacing:.24em;font-size:16px;color:var(--snow)}
+  .flinks{display:flex;gap:26px;flex-wrap:wrap}
+  .flinks a{color:var(--g1);text-decoration:none;font-size:14px;transition:color .2s}
+  .flinks a:hover{color:var(--snow)}
+  .fcopy{width:100%;font-size:11px;letter-spacing:.12em;color:var(--g2);margin-top:8px}
+  :focus-visible{outline:2px solid var(--snow);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true"><defs><g id="gestalt">
+  <rect x="192" y="192" width="280" height="280" rx="32"/>
+  <rect x="552" y="192" width="280" height="280" rx="32"/>
+  <path d="M482.615 552H243.2C225.278 552 216.317 552 209.472 555.488C203.451 558.556 198.556 563.451 195.488 569.472C192 576.317 192 585.278 192 603.2V742.859C192 772.092 192 786.708 198.137 795.131C203.489 802.477 211.713 807.2 220.755 808.122C231.122 809.179 243.748 801.814 268.998 787.084L508.413 647.426C556.928 619.125 581.186 604.975 584.57 592.185C587.489 581.153 584.312 569.401 576.232 561.342C566.864 552 538.781 552 482.615 552Z"/>
+  <path d="M541.385 832L780.8 832C798.722 832 807.683 832 814.528 828.512C820.549 825.444 825.444 820.549 828.512 814.528C832 807.683 832 798.722 832 780.8L832 641.141C832 611.908 832 597.292 825.863 588.869C820.511 581.523 812.287 576.8 803.245 575.878C792.878 574.821 780.252 582.186 755.002 596.916L515.586 736.575C467.072 764.875 442.814 779.025 439.43 791.815C436.511 802.847 439.688 814.599 447.768 822.658C457.136 832 485.219 832 541.385 832Z"/>
+</g></defs></svg>
+
+<nav id="nav">
+  <a class="navbrand" href="https://trzr-app.github.io/">
+    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#gestalt"/></svg>
+    <span class="wordmark">TRZR</span>
+  </a>
+  <div class="right">
+    <a class="backlink" href="https://trzr-app.github.io/" data-i18n="nav.home">← トップ</a>
+    <div class="langtoggle" role="group" aria-label="Language">
+      <button id="lang-ja" class="active" onclick="setLang('ja')">JA</button>
+      <button id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="dochead">
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h1 data-i18n="head.title">プライバシーポリシー</h1>
+    <div class="docmeta">
+      <span><span data-i18n="meta.date">施行日</span>: <b>2026-05-20</b></span>
+      <span>App: <b>TRZR</b> (app.trzr)</span>
+      <span data-i18n="meta.dev">開発者: <b>Soya Matsumura</b></span>
+      <span>Contact: <b>trzr.app@gmail.com</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="col">
+
+    <!-- JA -->
+    <div class="lang lang-ja">
+      <h2>収集する情報</h2>
+      <p>TRZR は個人用日記アプリです。<b>投稿・位置情報・タグ・テーマ・リンクプレビューといったあなたのデータはすべて、Apple の CloudKit プライベートデータベース経由で、あなた自身の iCloud アカウントに保存されます。</b>開発者側はサーバーを運営しておらず、あなたのコンテンツを第三者に送信することは一切ありません。</p>
+
+      <h2>データの利用方法</h2>
+      <ul>
+        <li><b>投稿とメタデータ</b>（本文、タグ、テーマ、位置情報、リンクプレビュー、写真）は、Apple iCloud 経由であなた自身のデバイス間で同期されます。</li>
+        <li><b>リマインダー通知</b>は端末ローカルで Apple の通知システムによりスケジュールされます。既定ではオフで、オンにした場合も通知本文に投稿の中身は含まれません。</li>
+        <li><b>位置情報</b>（オプション、明示的に許可した場合のみ）は、位置情報ボタンをタップしたときのみ読み取られます。バックグラウンドで位置を追跡することはありません。</li>
+        <li><b>写真</b>は CKAsset として、あなた自身の iCloud に同期して保存されます。</li>
+      </ul>
+
+      <h2>第三者サービス</h2>
+      <p>TRZR は以下のサービスを利用します:</p>
+      <ul>
+        <li><b>iCloud / CloudKit</b>（Apple）: 投稿を自身の iCloud プライベートデータベースに保存。<a class="inline" href="https://www.apple.com/jp/legal/privacy/data/jp/icloud/" target="_blank" rel="noopener">Apple iCloud プライバシーポリシー</a>が適用されます。</li>
+        <li><b>LinkPresentation フレームワーク</b>（Apple）: URL を貼り付けた際、リンク先のタイトル・画像を取得します。取得はあなたのデバイスからリンク先サイトへ直接行われます。</li>
+        <li><b>MapKit / CoreLocation</b>（Apple）: 位置情報ボタン押下時にデバイス側で位置情報を取得します。</li>
+        <li><b>TelemetryDeck</b>（スイス拠点）: アプリ利用状況の匿名 signal を送信し、どの機能がよく使われているかを把握する目的で利用します。送信されるのは「投稿が作成された」「設定画面が開かれた」といった抽象的なイベント名のみで、<b>投稿本文・写真・タグ名・テーマ名・位置情報の座標・識別子は一切含まれません</b>。IDFA は使用しておらず、AppTrackingTransparency のプロンプトも不要です。詳細: <a class="inline" href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener">TelemetryDeck プライバシーポリシー</a>。</li>
+      </ul>
+      <p><b>匿名・集計のみの TelemetryDeck signal を利用しています。広告 SDK・トラッキング・IDFA は一切使用していません。</b></p>
+
+      <h2>データの削除</h2>
+      <ul>
+        <li><b>ソフト削除（ゴミ箱）</b>: 削除した投稿はゴミ箱に移動し、30 日間保持されます。</li>
+        <li><b>完全削除</b>: 30 日経過後、自動的に物理削除されます。</li>
+        <li><b>すべてのデータ</b>: TRZR のデータをまとめて削除するには、iOS の設定 → Apple ID → iCloud → ストレージを管理 → TRZR から削除してください。</li>
+      </ul>
+
+      <h2>子どもについて</h2>
+      <p>TRZR は 13 歳未満を対象としていません。年齢区分は 4+ です。</p>
+
+      <h2>このポリシーの変更</h2>
+      <p>ポリシーは更新される場合があります。施行日は冒頭に記載します。</p>
+
+      <h2>お問い合わせ</h2>
+      <p>ご質問は <b>trzr.app@gmail.com</b> までご連絡ください。</p>
+
+      <p class="pagexref"><a href="support/">サポート / よくある質問 →</a></p>
+    </div>
+
+    <!-- EN -->
+    <div class="lang lang-en" hidden>
+      <h2>What we collect</h2>
+      <p>TRZR is a personal diary app. <b>All your data — posts, location, tags, themes, link previews, photos — is stored in your own iCloud account using Apple's CloudKit private database.</b> We do not run any servers, and we do not transmit your content to any third party.</p>
+
+      <h2>How your data is used</h2>
+      <ul>
+        <li><b>Posts and metadata</b> (text, tags, themes, location, link previews, photos) sync between your own devices via Apple iCloud.</li>
+        <li><b>Reminder notifications</b> are scheduled locally on your device using Apple's standard notification system. They are off by default, and even when enabled the notification text never contains your post content.</li>
+        <li><b>Location data</b> (optional, opt-in) is read only when you explicitly tap the location button. We do not track your location in the background.</li>
+        <li><b>Photos</b> are stored as CKAssets and synced to your own iCloud.</li>
+      </ul>
+
+      <h2>Third-party services</h2>
+      <p>TRZR uses the following services:</p>
+      <ul>
+        <li><b>iCloud / CloudKit</b> (Apple): stores your posts in your private iCloud database. Subject to <a class="inline" href="https://www.apple.com/legal/privacy/data/en/icloud/" target="_blank" rel="noopener">Apple's iCloud Privacy Policy</a>.</li>
+        <li><b>LinkPresentation framework</b> (Apple): when you paste a URL, TRZR fetches the link's title and image preview. The fetch goes directly from your device to the linked website.</li>
+        <li><b>MapKit / CoreLocation</b> (Apple): when you tap the location button, your location is queried by your device.</li>
+        <li><b>TelemetryDeck</b> (Switzerland): anonymous app usage signals help us understand which features are used. Only abstract events like "post created" or "settings opened" are sent — <b>never your post body, photos, tags, theme names, location coordinates, or any identifier</b>. We do not use IDFA, and no AppTrackingTransparency prompt is needed. See <a class="inline" href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener">TelemetryDeck's privacy policy</a>.</li>
+      </ul>
+      <p><b>We use anonymous, aggregate-only TelemetryDeck signals. No advertising SDKs, no tracking, no IDFA.</b></p>
+
+      <h2>Data deletion</h2>
+      <ul>
+        <li><b>Soft delete (trash)</b>: deleted posts move to the trash, retained for 30 days.</li>
+        <li><b>Permanent delete</b>: trash is automatically swept after 30 days.</li>
+        <li><b>All data</b>: to delete all TRZR data, open iOS Settings → Apple ID → iCloud → Manage Storage → TRZR, and delete.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>TRZR is not directed at children under 13. The app rating is 4+.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy. The effective date will be revised at the top.</p>
+
+      <h2>Contact</h2>
+      <p>For questions, please contact <b>trzr.app@gmail.com</b>.</p>
+
+      <p class="pagexref"><a href="support/">Support / FAQ →</a></p>
+    </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footwrap">
+    <div class="footbrand">
+      <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#gestalt"/></svg>
+      <span class="wordmark">TRZR</span>
+    </div>
+    <div class="flinks">
+      <a href="https://trzr-app.github.io/" data-i18n="footer.home">トップ</a>
+      <a href="https://apps.apple.com/app/id6771160852" target="_blank" rel="noopener">App Store</a>
+      <a href="support/" data-i18n="footer.support">サポート</a>
+      <a href="https://x.com/trzrapp" target="_blank" rel="noopener">X @trzrapp</a>
+    </div>
+    <span class="fcopy">© 2026 TRZR</span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  ja:{"nav.home":"← トップ","head.title":"プライバシーポリシー","meta.date":"施行日","meta.dev":"開発者: <b>Soya Matsumura</b>","footer.home":"トップ","footer.support":"サポート"},
+  en:{"nav.home":"← Home","head.title":"Privacy Policy","meta.date":"Effective","meta.dev":"Developer: <b>Soya Matsumura</b>","footer.home":"Home","footer.support":"Support"}
+};
+function setLang(lang){
+  if(lang!=='ja'&&lang!=='en')lang='ja';
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('trzr-lang',lang);}catch(e){}
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(I18N[lang]&&I18N[lang][k]!==undefined)el.innerHTML=I18N[lang][k];
+  });
+  document.querySelector('.lang-ja').hidden=(lang!=='ja');
+  document.querySelector('.lang-en').hidden=(lang!=='en');
+  document.getElementById('lang-ja').classList.toggle('active',lang==='ja');
+  document.getElementById('lang-en').classList.toggle('active',lang==='en');
+  document.title=(lang==='ja')?'プライバシーポリシー — TRZR':'Privacy Policy — TRZR';
+}
+let saved='ja';try{saved=localStorage.getItem('trzr-lang')||'ja';}catch(e){}
+setLang(saved);
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

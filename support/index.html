@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サポート — TRZR</title>
+<meta name="description" content="TRZR のサポートとよくある質問。お問い合わせは trzr.app@gmail.com まで。">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="https://trzr-app.github.io/icon_trzr_black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0C;--snow:#F7F6F2;--white:#FFFFFF;--g1:#9C9C9C;--g2:#5E5E60;
+    --hair:rgba(247,246,242,.14);
+    --font:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    --maxw:1180px;--docw:840px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--ink);color:var(--snow);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;width:100%}
+  .eyebrow{font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--g1)}
+  ::selection{background:var(--snow);color:var(--ink)}
+  a{color:inherit}
+
+  .defs{position:absolute;width:0;height:0;overflow:hidden}
+  .mark{display:block}
+  .mark use{fill:currentColor}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;transition:padding .35s ease,background .35s ease,backdrop-filter .35s ease}
+  nav.scrolled{padding:12px 28px;background:rgba(11,11,12,.72);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 var(--hair)}
+  .navbrand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--snow)}
+  .navbrand .mark{width:26px;height:26px;color:var(--snow)}
+  .navbrand .wordmark{font-weight:700;letter-spacing:.24em;font-size:17px}
+  nav .right{display:flex;align-items:center;gap:14px}
+  .backlink{color:var(--g1);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.04em;transition:color .2s}
+  .backlink:hover{color:var(--snow)}
+  @media(max-width:560px){.backlink{display:none}}
+  .langtoggle{display:inline-flex;border:1px solid var(--hair);overflow:hidden}
+  .langtoggle button{border:0;background:transparent;cursor:pointer;padding:7px 13px;color:var(--g1);font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
+  .langtoggle button.active{background:var(--snow);color:var(--ink)}
+
+  .dochead{padding:150px 0 50px;border-bottom:1px solid var(--hair)}
+  .dochead .eyebrow{margin-bottom:20px}
+  .dochead h1{font-weight:900;font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:-.03em}
+
+  .doc{padding:64px 0 96px}
+  .doc .col{max-width:var(--docw)}
+  .lang[hidden]{display:none}
+  .contact{margin-bottom:64px}
+  .contact h2{font-weight:700;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;margin-bottom:12px}
+  .contact p{color:var(--g1);font-size:16px;line-height:1.9}
+  .contact .mail{display:inline-block;margin:14px 0 2px;font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--snow);text-decoration:none;border-bottom:1px solid var(--g2);letter-spacing:.01em}
+  .contact .mail:hover{border-color:var(--snow)}
+
+  .faqh{font-weight:900;font-size:clamp(24px,3.6vw,36px);letter-spacing:-.025em;margin-bottom:8px}
+  .faqlist{border-top:1px solid var(--hair);margin-top:30px}
+  .qa{border-bottom:1px solid var(--hair)}
+  .qa summary{list-style:none;cursor:pointer;position:relative;padding:24px 46px 24px 0;font-weight:700;font-size:clamp(16px,1.9vw,19px);letter-spacing:-.01em;line-height:1.5}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border-right:1.6px solid var(--g1);border-bottom:1.6px solid var(--g1);transform:translateY(-65%) rotate(45deg);transition:transform .25s ease}
+  .qa[open] summary::after{transform:translateY(-35%) rotate(-135deg)}
+  .qa p{color:var(--g1);font-size:15.5px;line-height:1.9;max-width:52em;padding:0 46px 28px 0}
+  .qa a.inline{color:var(--snow);text-decoration:none;border-bottom:1px solid var(--g2)}
+  .qa a.inline:hover{border-color:var(--snow)}
+  .pagexref{margin-top:56px;padding-top:34px;border-top:1px solid var(--hair);font-size:15px}
+  .pagexref a{color:var(--snow);text-decoration:none;border-bottom:1px solid var(--g2)}
+
+  footer{padding:56px 0;background:var(--ink);border-top:1px solid var(--hair)}
+  .footwrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+  .footbrand{display:flex;align-items:center;gap:12px}
+  .footbrand .mark{width:24px;height:24px;color:var(--snow)}
+  .footbrand .wordmark{font-weight:700;letter-spacing:.24em;font-size:16px;color:var(--snow)}
+  .flinks{display:flex;gap:26px;flex-wrap:wrap}
+  .flinks a{color:var(--g1);text-decoration:none;font-size:14px;transition:color .2s}
+  .flinks a:hover{color:var(--snow)}
+  .fcopy{width:100%;font-size:11px;letter-spacing:.12em;color:var(--g2);margin-top:8px}
+  :focus-visible{outline:2px solid var(--snow);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true"><defs><g id="gestalt">
+  <rect x="192" y="192" width="280" height="280" rx="32"/>
+  <rect x="552" y="192" width="280" height="280" rx="32"/>
+  <path d="M482.615 552H243.2C225.278 552 216.317 552 209.472 555.488C203.451 558.556 198.556 563.451 195.488 569.472C192 576.317 192 585.278 192 603.2V742.859C192 772.092 192 786.708 198.137 795.131C203.489 802.477 211.713 807.2 220.755 808.122C231.122 809.179 243.748 801.814 268.998 787.084L508.413 647.426C556.928 619.125 581.186 604.975 584.57 592.185C587.489 581.153 584.312 569.401 576.232 561.342C566.864 552 538.781 552 482.615 552Z"/>
+  <path d="M541.385 832L780.8 832C798.722 832 807.683 832 814.528 828.512C820.549 825.444 825.444 820.549 828.512 814.528C832 807.683 832 798.722 832 780.8L832 641.141C832 611.908 832 597.292 825.863 588.869C820.511 581.523 812.287 576.8 803.245 575.878C792.878 574.821 780.252 582.186 755.002 596.916L515.586 736.575C467.072 764.875 442.814 779.025 439.43 791.815C436.511 802.847 439.688 814.599 447.768 822.658C457.136 832 485.219 832 541.385 832Z"/>
+</g></defs></svg>
+
+<nav id="nav">
+  <a class="navbrand" href="https://trzr-app.github.io/">
+    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#gestalt"/></svg>
+    <span class="wordmark">TRZR</span>
+  </a>
+  <div class="right">
+    <a class="backlink" href="https://trzr-app.github.io/" data-i18n="nav.home">← トップ</a>
+    <div class="langtoggle" role="group" aria-label="Language">
+      <button id="lang-ja" class="active" onclick="setLang('ja')">JA</button>
+      <button id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="dochead">
+  <div class="wrap">
+    <p class="eyebrow">Support</p>
+    <h1 data-i18n="head.title">サポート</h1>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="col">
+
+    <!-- JA -->
+    <div class="lang lang-ja">
+      <section class="contact">
+        <h2>お問い合わせ</h2>
+        <p>ご質問・不具合報告・ご要望は、以下のメールアドレスまでご連絡ください。通常 3 営業日以内に返信いたします。</p>
+        <a class="mail" href="mailto:trzr.app@gmail.com">trzr.app@gmail.com</a>
+      </section>
+
+      <h2 class="faqh">よくあるご質問</h2>
+      <div class="faqlist">
+        <details class="qa" open>
+          <summary>データはどこに保存されますか？</summary>
+          <p>すべての投稿・テーマ・タグ・メタデータは、Apple の CloudKit を経由してあなた自身の iCloud アカウントに保存されます。開発者側はサーバーを運営しておらず、あなたのデータを受け取ることは一切ありません。</p>
+        </details>
+        <details class="qa">
+          <summary>端末間で同期するには？</summary>
+          <p>同じ iCloud アカウントにサインインしていて iCloud Drive が有効になっていれば、iPhone と iPad の間で自動的に同期されます。特別な設定は不要です。</p>
+        </details>
+        <details class="qa">
+          <summary>すべてのデータを削除するには？</summary>
+          <p>アプリの「プロフィール」タブ → 設定 → 「すべてのデータを削除」から削除できます。iOS の設定 → Apple ID → iCloud → ストレージを管理 → TRZR からも、iCloud 上のデータごと削除可能です。</p>
+        </details>
+        <details class="qa">
+          <summary>写真は添付できますか？</summary>
+          <p>はい。1 投稿に複数枚の写真を添付でき、iCloud 経由で機種変更後も同期されます。</p>
+        </details>
+        <details class="qa">
+          <summary>Android 版はありますか？</summary>
+          <p>現在はありません。TRZR は Apple のフレームワークを使って iOS 専用に構築されています。</p>
+        </details>
+      </div>
+
+      <p class="pagexref"><a href="../">← プライバシーポリシー</a></p>
+    </div>
+
+    <!-- EN -->
+    <div class="lang lang-en" hidden>
+      <section class="contact">
+        <h2>Contact</h2>
+        <p>For questions, bug reports, or feedback, please email us. We typically reply within 3 business days.</p>
+        <a class="mail" href="mailto:trzr.app@gmail.com">trzr.app@gmail.com</a>
+      </section>
+
+      <h2 class="faqh">Frequently asked questions</h2>
+      <div class="faqlist">
+        <details class="qa" open>
+          <summary>Where is my data stored?</summary>
+          <p>All your posts, themes, tags, and metadata are stored in your own iCloud account using Apple's CloudKit private database. We do not run any servers and never receive your data.</p>
+        </details>
+        <details class="qa">
+          <summary>How do I sync between devices?</summary>
+          <p>As long as you're signed in to the same iCloud account and have iCloud Drive enabled, your posts sync automatically between your iPhone and iPad. No setup needed.</p>
+        </details>
+        <details class="qa">
+          <summary>How do I delete all my data?</summary>
+          <p>Open the app → Profile tab → Settings → "Delete all data." You can also remove TRZR from iCloud entirely via iOS Settings → Apple ID → iCloud → Manage Storage → TRZR.</p>
+        </details>
+        <details class="qa">
+          <summary>Are photos supported?</summary>
+          <p>Yes. You can attach multiple photos per entry, and they sync via iCloud across devices, even after switching phones.</p>
+        </details>
+        <details class="qa">
+          <summary>Is there an Android version?</summary>
+          <p>Not currently. TRZR is built natively for iOS using Apple's frameworks.</p>
+        </details>
+      </div>
+
+      <p class="pagexref"><a href="../">← Privacy Policy</a></p>
+    </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footwrap">
+    <div class="footbrand">
+      <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#gestalt"/></svg>
+      <span class="wordmark">TRZR</span>
+    </div>
+    <div class="flinks">
+      <a href="https://trzr-app.github.io/" data-i18n="footer.home">トップ</a>
+      <a href="https://apps.apple.com/app/id6771160852" target="_blank" rel="noopener">App Store</a>
+      <a href="../" data-i18n="footer.privacy">プライバシーポリシー</a>
+      <a href="https://x.com/trzrapp" target="_blank" rel="noopener">X @trzrapp</a>
+    </div>
+    <span class="fcopy">© 2026 TRZR</span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  ja:{"nav.home":"← トップ","head.title":"サポート","footer.home":"トップ","footer.privacy":"プライバシーポリシー"},
+  en:{"nav.home":"← Home","head.title":"Support","footer.home":"Home","footer.privacy":"Privacy Policy"}
+};
+function setLang(lang){
+  if(lang!=='ja'&&lang!=='en')lang='ja';
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('trzr-lang',lang);}catch(e){}
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(I18N[lang]&&I18N[lang][k]!==undefined)el.innerHTML=I18N[lang][k];
+  });
+  document.querySelector('.lang-ja').hidden=(lang!=='ja');
+  document.querySelector('.lang-en').hidden=(lang!=='en');
+  document.getElementById('lang-ja').classList.toggle('active',lang==='ja');
+  document.getElementById('lang-en').classList.toggle('active',lang==='en');
+  document.title=(lang==='ja')?'サポート — TRZR':'Support — TRZR';
+}
+let saved='ja';try{saved=localStorage.getItem('trzr-lang')||'ja';}catch(e){}
+setLang(saved);
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
